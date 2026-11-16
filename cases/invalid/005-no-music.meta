@@ -1,0 +1,2 @@
+frames=192
+note=E1 假阴性：完全合规但不含「背景音乐」声明行，必须判 INVALID（MUSIC_UNDECLARED）

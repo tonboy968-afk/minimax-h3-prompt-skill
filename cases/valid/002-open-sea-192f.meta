@@ -1,0 +1,2 @@
+frames=192
+note=E2 假阳性回归：含「无边海水」，属正常正面形容，不应判 NEGATIVE_PROMPT

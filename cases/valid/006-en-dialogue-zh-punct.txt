@@ -1,0 +1,6 @@
+integrated_multimodal_description:
+8.00 second single shot, static medium close-up of (S1) a young man in a torn white robe sitting on a raft made of six bamboo poles lashed together at dawn on an open sea. 0.0-2.5s: he snaps his head up, eyes wide, mouth open. 2.5-5.5s: he scrambles to his feet and points off-screen right, and shouts <d>[loud, excited, speaking rapidly, high pitch] 卧槽，有宝箱！真有宝箱！</d> 5.5-8.00s: he drops back onto the crate, both hands on the canvas, chest heaving.
+overall_soundscape:
+Waves slap the bamboo. Wind rises. The raft creaks.
+non_diegetic_music:
+N/A

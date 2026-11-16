@@ -1,0 +1,2 @@
+frames=243
+note=声明 8 秒但 243 帧=10.13 秒，必须触发 DURATION_MISMATCH

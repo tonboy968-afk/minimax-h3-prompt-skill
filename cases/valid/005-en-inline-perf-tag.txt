@@ -1,0 +1,6 @@
+integrated_multimodal_description:
+8.00 second single shot, static medium close-up of (S1) a young man in a torn white robe lying on a raft made of six bamboo poles lashed together at dawn on an open sea. 0.0-2.5s: he plants his right palm on the canvas and pushes his chest up, eyes half open, brows knitted. 2.5-5.5s: he hauls himself into a sitting position with his left hand on the wooden crate, eyes wide, and says <d>[low, hoarse, out of breath] This bed is moving.</d> 5.5-8.00s: he lifts his chin and his gaze sweeps the horizon, brows relaxing.
+overall_soundscape:
+Waves slap the bamboo. Rope creaks. Wind.
+non_diegetic_music:
+N/A

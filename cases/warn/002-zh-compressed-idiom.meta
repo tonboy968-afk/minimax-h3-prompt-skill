@@ -1,0 +1,2 @@
+frames=192
+note=E3：「大字型」整词不识别，应触发 ZH_COMPRESSED_IDIOM，WARN 不拦交付

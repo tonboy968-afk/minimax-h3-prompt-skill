@@ -1,0 +1,2 @@
+frames=192
+note=E2 假阳性：<d> 内中文台词用全角 ！，旧版按英文白名单误判 D_PUNCT/D_TERMINATOR

@@ -1,0 +1,21 @@
+integrated_multimodal_description:
+15.08 second single shot, one continuous take. Static medium shot from the foot of the bed, with a slow push in of small amplitude across the whole take. A Song-dynasty inner chamber at night, and the room holds only two people: a low wooden bed with a straw mattress, a blue cotton quilt and a folded pillow at its head; a small dark wooden side table standing between the bed and the camera, holding a white porcelain medicine bowl and a lit oil lamp burning a low yellow flame; a lattice window with paper panes behind the bed, one panel half open onto darkness. Warm lamp light from the right, cold moonlight through the window on the left. (S1) a woman in her mid-twenties, oval face, thin arched brows, painted red lips, black hair gathered into a low bun held by one silver pin with a hanging pearl, wearing a deep crimson silk cross-collar robe with a narrow embroidered border at the collar and cuffs, wide sleeves falling to her wrists, a thin dark sash tied at the waist, the silk catching the lamplight, and she sits on the near edge of the bed with both feet on the floor. (S2) a man in his thirties, sallow skin with a sheen of sweat on his forehead, sunken cheeks, a thin drooping moustache, wearing a loose grey cotton sleeping robe with the collar open at the chest, lying on the bed under the quilt.
+
+0.0-2.2s: The woman takes the porcelain bowl from the side table with both hands and turns her torso toward the bed. Her eyes stay on the man's face, the corners of her mouth raised. Porcelain scrapes the table, then the soft slosh of liquid inside the bowl.
+
+2.2-5.0s: She slides her left palm under the back of his neck and lifts his head off the pillow, bringing the bowl rim to his lips. Her brows lift and her smile widens. The quilt rustles under his shoulders. She says <d>[calm, warm, speaking slowly, mid pitch] 大郎，把药喝了。</d>
+
+5.0-7.6s: The man turns his face toward the window, lifts his right hand and pushes at the rim of the bowl. His eyes narrow and his jaw tightens. She keeps the bowl level, the liquid surface steady. He says <d>[weak, hoarse, speaking haltingly, low pitch] 这药……苦得不对。</d>
+
+7.6-9.0s: Her smile holds steady. She moves her right hand from the bowl to his jaw, fingers spread along the bone, and tips his head back against her palm. His hand drops to the mattress, and the quilt creaks. She says <d>[quiet, cold, low pitch, speaking slowly] 别动。</d>
+
+9.0-11.8s: She pours. His throat works in two long swallows, his free hand slaps the mattress twice, and a thin line of liquid runs from the corner of his mouth down onto the quilt. The bowl empties.
+
+11.8-13.2s: She draws the bowl away and sets it back on the side table, her gaze still on him. He rolls onto his side, one hand at his throat, and coughs in short chokes that fade.
+
+13.2-15.08s: She straightens her back and smooths her wide sleeve with one hand, chin lifted, watching him. The lamp flame gutters once. She says <d>[quiet, calm, low pitch, pacing evenly] 睡一觉就好。</d>
+
+overall_soundscape:
+Low room tone inside a sealed wooden chamber, the hiss of the oil lamp, porcelain scraping wood, liquid sloshing, quilt rustle, two soft slaps on the mattress, a thin trickle of liquid, then short choked coughs fading under the lamp.
+non_diegetic_music:
+N/A

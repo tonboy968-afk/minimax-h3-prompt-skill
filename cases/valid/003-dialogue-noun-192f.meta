@@ -1,0 +1,2 @@
+frames=192
+note=E2 假阳性：台词「这床怎么在晃」中的「床」只是台词内容，画面里没有床，不应判 SPATIAL_UNANCHORED

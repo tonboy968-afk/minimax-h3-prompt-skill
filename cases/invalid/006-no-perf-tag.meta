@@ -1,0 +1,2 @@
+frames=192
+note=E1 假阴性：有台词无表演标签，TTS 走默认播音腔，应判 DIALOGUE_NO_PERF_TAG

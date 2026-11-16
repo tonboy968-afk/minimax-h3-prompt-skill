@@ -1,0 +1,1426 @@
+{
+ "id": "7c3f1a92-8d4e-5b17-9a02-pjflt2vstar7",
+ "revision": 0,
+ "last_node_id": 201,
+ "last_link_id": 26,
+ "nodes": [
+  {
+   "id": 119,
+   "type": "VAELoader",
+   "pos": [
+    -1600,
+    5860
+   ],
+   "size": [
+    640,
+    100
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "VAE",
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      2,
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_int8_convrot.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+   }
+  },
+  {
+   "id": 120,
+   "type": "VAELoader",
+   "pos": [
+    -1600,
+    5980
+   ],
+   "size": [
+    650,
+    100
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "VAE",
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+   }
+  },
+  {
+   "id": 121,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    900,
+    5120
+   ],
+   "size": [
+    230,
+    80
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "samples",
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 17
+    },
+    {
+     "label": "vae",
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "label": "AUDIO",
+     "localized_name": "音频",
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "VAEDecodeAudio"
+   }
+  },
+  {
+   "id": 122,
+   "type": "VAEDecode",
+   "pos": [
+    900,
+    4980
+   ],
+   "size": [
+    230,
+    80
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "samples",
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "label": "vae",
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "label": "IMAGE",
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 123,
+   "type": "KSamplerSelect",
+   "pos": [
+    100,
+    5180
+   ],
+   "size": [
+    370,
+    90
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "SAMPLER",
+     "localized_name": "采样器",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "lcm"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "lcm"
+   }
+  },
+  {
+   "id": 125,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    500,
+    5000
+   ],
+   "size": [
+    230,
+    390
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "noise",
+     "localized_name": "噪波",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 13
+    },
+    {
+     "label": "guider",
+     "localized_name": "引导器",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 26
+    },
+    {
+     "label": "sampler",
+     "localized_name": "采样器",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 14
+    },
+    {
+     "label": "sigmas",
+     "localized_name": "西格玛",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 15
+    },
+    {
+     "label": "latent_image",
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "label": "output",
+     "localized_name": "Latent",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      16,
+      17
+     ]
+    },
+    {
+     "label": "denoised_output",
+     "localized_name": "降噪Latent",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 126,
+   "type": "BasicGuider",
+   "pos": [
+    100,
+    5000
+   ],
+   "size": [
+    370,
+    80
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "model",
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    },
+    {
+     "label": "conditioning",
+     "localized_name": "条件",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "label": "GUIDER",
+     "localized_name": "引导器",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "BasicGuider"
+   }
+  },
+  {
+   "id": 127,
+   "type": "UNETLoader",
+   "pos": [
+    -1600,
+    4980
+   ],
+   "size": [
+    640,
+    120
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "MODEL",
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "Minimax_H3/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 128,
+   "type": "CLIPLoader",
+   "pos": [
+    -1600,
+    5720
+   ],
+   "size": [
+    640,
+    150
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "CLIP",
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "minimax",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "type": "minimax",
+    "device": "default"
+   }
+  },
+  {
+   "id": 129,
+   "type": "RandomNoise",
+   "pos": [
+    100,
+    5420
+   ],
+   "size": [
+    370,
+    90
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "NOISE",
+     "localized_name": "噪波",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    20261116,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 20261220,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 130,
+   "type": "CreateVideo",
+   "pos": [
+    1300,
+    5000
+   ],
+   "size": [
+    270,
+    180
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "images",
+     "localized_name": "图像",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "label": "audio",
+     "localized_name": "音频",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "label": "VIDEO",
+     "localized_name": "视频",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ],
+   "widgets_values_named": {
+    "fps": 24,
+    "bit_depth": "auto",
+    "color_space": "sRGB",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 131,
+   "type": "MiniMaxH3ImageToVideo",
+   "pos": [
+    -500,
+    5000
+   ],
+   "size": [
+    430,
+    550
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "clip",
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "label": "vae",
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 2
+    },
+    {
+     "label": "first_frame",
+     "localized_name": "首帧",
+     "name": "first_frame",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "last_frame",
+     "localized_name": "末帧",
+     "name": "last_frame",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "width",
+     "localized_name": "宽度",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 4
+    },
+    {
+     "label": "height",
+     "localized_name": "高度",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 5
+    },
+    {
+     "label": "length",
+     "localized_name": "长度",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "label": "positive",
+     "localized_name": "正向",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    },
+    {
+     "label": "LATENT",
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "MiniMaxH3ImageToVideo"
+   },
+   "widgets_values": [
+    "integrated_multimodal_description:\n15.08 second single shot, one continuous take. Static medium shot from the foot of the bed, with a slow push in of small amplitude across the whole take. A Song-dynasty inner chamber at night: a low wooden bed with a straw mattress, a blue cotton quilt and a folded pillow at its head; a small dark wooden side table standing between the bed and the camera, holding a white porcelain medicine bowl and a lit oil lamp; a lattice window with paper panes behind the bed, one panel half open. Warm lamp light from the right, cold moonlight through the window on the left. (S1) a woman in her mid-twenties, hair in a low bun held by one silver pin, deep red cross-collar robe with wide sleeves, sits on the edge of the bed. (S2) a man in his thirties, sallow skin, thin moustache, grey cotton sleeping robe, lies on the bed under the quilt.\n\n0.0-2.2s: The woman takes the porcelain bowl from the side table with both hands and turns her torso toward the bed. Her eyes stay on the man's face, the corners of her mouth raised. Porcelain scrapes the table, then the soft slosh of liquid inside the bowl.\n\n2.2-5.0s: She slides her left palm under the back of his neck and lifts his head off the pillow, bringing the bowl rim to his lips. Her brows lift and her smile widens. The quilt rustles under his shoulders. She says <d>[calm, warm, speaking slowly, mid pitch] 大郎，把药喝了。</d>\n\n5.0-7.6s: The man turns his face toward the window, lifts his right hand and pushes at the rim of the bowl. His eyes narrow and his jaw tightens. She keeps the bowl level, the liquid surface steady. He says <d>[weak, hoarse, speaking haltingly, low pitch] 这药……苦得不对。</d>\n\n7.6-9.0s: Her smile holds steady. She moves her right hand from the bowl to his jaw, fingers spread along the bone, and tips his head back against her palm. His hand drops to the mattress, and the quilt creaks. She says <d>[quiet, cold, low pitch, speaking slowly] 别动。</d>\n\n9.0-11.8s: She pours. His throat works in two long swallows, his free hand slaps the mattress twice, and a thin line of liquid runs from the corner of his mouth down onto the quilt. The bowl empties.\n\n11.8-13.2s: She draws the bowl away and sets it back on the side table, her gaze still on him. He rolls onto his side, one hand at his throat, and coughs in short chokes that fade.\n\n13.2-15.08s: She straightens her back and smooths her wide sleeve with one hand, chin lifted, watching him. The lamp flame gutters once. She says <d>[quiet, calm, low pitch, pacing evenly] 睡一觉就好。</d>\n\noverall_soundscape:\nLow room tone inside a sealed wooden chamber, the hiss of the oil lamp, porcelain scraping wood, liquid sloshing, quilt rustle, two soft slaps on the mattress, a thin trickle of liquid, then short choked coughs fading under the lamp.\nnon_diegetic_music:\nN/A",
+    480,
+    832,
+    362
+   ],
+   "widgets_values_named": {
+    "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] Editorial pop-art photography and printed-graphic hybrid: the woman and her clothing stay photographic with real skin texture, while everything printed — the sticker pizza, the stars, the halftone dots, the sticker tiles on the floor — stays flat printed card with heavy black outlines and no thickness. Flat hard frontal light, seamless process-red field, no gloss on the red. The shot begins exactly on Picture 1: tight portrait framing, red cat-eye sunglasses on her face, black and white checkerboard top, lips just touching the tip of the flat sticker pizza held at chin height, deadpan behind the dark lenses. At about half a second she bites the sticker and pulls her head back, and the red field behind her behaves like printed paper: a ragged tear opens behind her shoulders and curls at its edges. At about one and a half seconds she spins a full turn on the spot, clockwise, the sticker turning with her so its black outline draws a full circle against the red. At about two and a half seconds she jumps up through the tear toward the lens, and the camera pulls back with small amplitude at slow speed, coming to rest exactly when her raised arms fit inside the frame. At about three and a half seconds she lands facing the lens in the pose of Picture 2: arms overhead holding the sticker pizza, its bitten edge toward camera, the red cat-eye sunglasses airborne above and to her left, tumbling end over end with one lens catching the light, her face breaking into a wide open laugh. Flat yellow stars and small sticker pizza tiles populate the red field exactly as in Picture 2, and the halftone dot pattern resolves into visible print grain. The shot settles into the final composition of Picture 2 and holds, with only the sunglasses still turning in the air.\n\noverall_soundscape: A crisp papery bite, then the dry rasping tear of thick printed stock splitting and curling, one short airy whoosh for the spin, a light thump of her landing, the plastic clatter of sunglasses tumbling above her, and her open laugh arriving on the landing over a dry studio room with no reverb.\n\nnon_diegetic_music: A fast bright brass-and-clarinet figure that hits on the spin, cuts to a single sustained note through the jump, and lands on one resolved chord with her laugh.",
+    "width": 864,
+    "height": 1536,
+    "length": 73
+   }
+  },
+  {
+   "id": 132,
+   "type": "ComfyMathExpression",
+   "pos": [
+    -900,
+    6480
+   ],
+   "size": [
+    360,
+    170
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "values.a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "label": "FLOAT",
+     "localized_name": "浮点",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "label": "INT",
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      6
+     ]
+    },
+    {
+     "label": "BOOL",
+     "localized_name": "布尔值",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   ],
+   "widgets_values_named": {
+    "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   }
+  },
+  {
+   "id": 133,
+   "type": "PrimitiveFloat",
+   "pos": [
+    -1200,
+    6480
+   ],
+   "size": [
+    270,
+    90
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "FLOAT",
+     "localized_name": "浮点",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "title": "Float (duration)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "PrimitiveFloat"
+   },
+   "widgets_values": [
+    15
+   ],
+   "widgets_values_named": {
+    "value": 5
+   }
+  },
+  {
+   "id": 134,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -1600,
+    5140
+   ],
+   "size": [
+    640,
+    130
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "model",
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "label": "MODEL",
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "pika_h3_flex_fl2va_v1_bf16.safetensors",
+    1.0
+   ],
+   "widgets_values_named": {
+    "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+    "strength_model": 1
+   }
+  },
+  {
+   "id": 143,
+   "type": "ManualSigmas",
+   "pos": [
+    100,
+    5300
+   ],
+   "size": [
+    370,
+    100
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "SIGMAS",
+     "localized_name": "Sigmas",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.5",
+    "Node name for S&R": "ManualSigmas"
+   },
+   "widgets_values": [
+    "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+   }
+  },
+  {
+   "id": 150,
+   "type": "ComfyMathExpression",
+   "pos": [
+    -900,
+    6200
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "values.a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "label": "FLOAT",
+     "localized_name": "浮点",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "label": "INT",
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      4
+     ]
+    },
+    {
+     "label": "BOOL",
+     "localized_name": "布尔值",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.5",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "round(a/32)*32"
+   ],
+   "widgets_values_named": {
+    "expression": "round(a/32)*32"
+   }
+  },
+  {
+   "id": 151,
+   "type": "ComfyMathExpression",
+   "pos": [
+    -900,
+    6340
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "values.a",
+     "localized_name": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "label": "FLOAT",
+     "localized_name": "浮点",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "label": "INT",
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      5
+     ]
+    },
+    {
+     "label": "BOOL",
+     "localized_name": "布尔值",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.5",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "round(a/32)*32"
+   ],
+   "widgets_values_named": {
+    "expression": "round(a/32)*32"
+   }
+  },
+  {
+   "id": 152,
+   "type": "PrimitiveInt",
+   "pos": [
+    -1200,
+    6200
+   ],
+   "size": [
+    270,
+    90
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "INT",
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.5",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    480,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "fixed": "fixed"
+   }
+  },
+  {
+   "id": 153,
+   "type": "PrimitiveInt",
+   "pos": [
+    -1200,
+    6340
+   ],
+   "size": [
+    270,
+    90
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "INT",
+     "localized_name": "整数",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.5",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    832,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "fixed": "fixed"
+   }
+  },
+  {
+   "id": 200,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -1600,
+    5300
+   ],
+   "size": [
+    640,
+    130
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3/空间交互-动作修复H3-VBVR-I2V-V2.safetensors",
+    0.5
+   ],
+   "widgets_values_named": {
+    "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+    "strength_model": 1
+   },
+   "title": "VBVR 动作纠偏 0.5"
+  },
+  {
+   "id": 201,
+   "type": "MiniMaxH3ActivationChunkStar7",
+   "pos": [
+    -1600,
+    5460
+   ],
+   "size": [
+    340,
+    260
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MiniMaxH3ActivationChunkStar7"
+   },
+   "widgets_values": [
+    8192,
+    true,
+    false,
+    8192,
+    "off",
+    8192,
+    4096,
+    true,
+    "comfy_kitchen_int8"
+   ]
+  },
+  {
+   "id": 92,
+   "type": "SaveVideo",
+   "pos": [
+    1700,
+    5000
+   ],
+   "size": [
+    1120,
+    800
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "video",
+     "localized_name": "视频",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "label": "video",
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/_测试/潘金莲喂药-T2V",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Pika_H3_Flex_FL2VA",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   1,
+   128,
+   0,
+   131,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   119,
+   0,
+   131,
+   1,
+   "VAE"
+  ],
+  [
+   4,
+   150,
+   1,
+   131,
+   4,
+   "INT"
+  ],
+  [
+   5,
+   151,
+   1,
+   131,
+   5,
+   "INT"
+  ],
+  [
+   6,
+   132,
+   1,
+   131,
+   6,
+   "INT"
+  ],
+  [
+   7,
+   131,
+   0,
+   126,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   131,
+   1,
+   125,
+   4,
+   "LATENT"
+  ],
+  [
+   9,
+   127,
+   0,
+   134,
+   0,
+   "MODEL"
+  ],
+  [
+   10,
+   134,
+   0,
+   200,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   200,
+   0,
+   201,
+   0,
+   "MODEL"
+  ],
+  [
+   12,
+   201,
+   0,
+   126,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   129,
+   0,
+   125,
+   0,
+   "NOISE"
+  ],
+  [
+   14,
+   123,
+   0,
+   125,
+   2,
+   "SAMPLER"
+  ],
+  [
+   15,
+   143,
+   0,
+   125,
+   3,
+   "SIGMAS"
+  ],
+  [
+   16,
+   125,
+   0,
+   122,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   125,
+   0,
+   121,
+   0,
+   "LATENT"
+  ],
+  [
+   18,
+   122,
+   0,
+   130,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   121,
+   0,
+   130,
+   1,
+   "AUDIO"
+  ],
+  [
+   20,
+   130,
+   0,
+   92,
+   0,
+   "VIDEO"
+  ],
+  [
+   21,
+   152,
+   0,
+   150,
+   0,
+   "INT"
+  ],
+  [
+   22,
+   153,
+   0,
+   151,
+   0,
+   "INT"
+  ],
+  [
+   23,
+   133,
+   0,
+   132,
+   0,
+   "FLOAT"
+  ],
+  [
+   24,
+   119,
+   0,
+   122,
+   1,
+   "VAE"
+  ],
+  [
+   25,
+   120,
+   0,
+   121,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   126,
+   0,
+   125,
+   1,
+   "GUIDER"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    800,
+    -4500
+   ]
+  }
+ },
+ "version": 0.4
+}

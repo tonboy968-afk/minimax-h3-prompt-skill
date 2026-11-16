@@ -1,0 +1,2 @@
+frames=243
+note=末段 4 个动作（转身/走/站定/眼神），应触发 ACTION_TOO_DENSE，但在可提交范围

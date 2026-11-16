@@ -1,0 +1,11 @@
+{
+  "cases/valid/001-basic-124f.txt": 0,
+  "cases/valid/002-open-sea-192f.txt": 0,
+  "cases/valid/003-dialogue-noun-192f.txt": 0,
+  "cases/warn/001-action-dense.txt": 1,
+  "cases/invalid/001-negative.txt": 2,
+  "cases/invalid/002-duration-mismatch.txt": 2,
+  "cases/invalid/003-tail-gap.txt": 2,
+  "cases/invalid/004-spatial-unanchored.txt": 2,
+  "cases/invalid/005-no-music.txt": 2
+}

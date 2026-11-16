@@ -1,0 +1,2 @@
+frames=243
+note=时间线收在 4.0s 但视频 10.13s，尾部空 6.13s，应触发 TL_TAIL_GAP
