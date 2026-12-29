@@ -1,13 +1,40 @@
 ---
 name: h3-video-prompt
-description: 为 MiniMax H3 视频模型编写与校验可执行提示词。用户要把分镜/镜头描述写成 H3 提示词、检查已有提示词能否交付、排查「话说完了画面没停」「动作没做」「尾部黑屏」「人物表情漂移」时使用；也用于制定 H3 的时长/帧数档位。产出为可直接粘贴的提示词 + lint 判定（VALID/WARN/INVALID）。不写剧本、不做分镜设计、不生成媒体。
+description: 为 MiniMax H3 视频模型编写与校验可执行提示词，覆盖本地 ComfyUI 帧网格英文模式与 ToonFlow 中文六键（{{ref N}}、整数秒 duration）模式；另配「提示词前置」剧本黄金开场/留存钩子/台词审核工具（红果黄金开场方法论+漫剧爆款留存+剧本医生规则）。用户写 H3 提示词、检查提示词能否交付、排查「话说完了画面没停」「半截台词」「OS 张嘴念旁白」「参考槽错位/变脸/服饰写两遍」「站位不一致」「角色没说完话别人走远」「剧情没头没尾跳戏」「全固定镜头死板」「开场配角先说话/空镜拖沓留不住人」时使用。不直接调用生成。
 license: MIT
 ---
 
 # H3 视频提示词工程
 
 把「这一镜要拍什么」翻译成 **H3 能按时间轴精确执行**的文本，并用校验器拦下结构性错误。
-只负责提示词层：**不写剧本、不设计分镜、不调用生成**。
+主线负责提示词与前置剧本审核：**不调用媒体生成工具、不直接改用户画布文件**。
+
+## 零、先选路线（重要：两套参数/标签体系不要混用脚本）
+
+| 你的生产环境 | 写作规范参考 | 提示词校验脚本 | 时长单位与引用符号 |
+|---|---|---|---|
+| **本地 ComfyUI 直接提交帧数**（英文正文/英文模板为主） | `references/writer-system.md` + `cadence-spec.md` + `tts-performance.md` | `scripts/h3_prompt_lint.py` | `17k+5` 帧数网格；`<Picture N>`；英文四维表演标签 |
+| **ToonFlow 本地画布中文六键**（`tela-minimax-h3` R2V，中文叙述六键） | `references/toonflow-sixkey-guide.md` | `scripts/toonflow_sixkey_lint.py` | 节点整数秒 `duration` 5–10s；`{{ref N}}`（或 `<Picture N>`）；`(S1)` + `<d>[Chinese]` + 中文固定音色句 |
+
+> **为什么不能混跑**：实测 29 条经人工验收合规的 ToonFlow 中文六键提示词，拿默认 `h3_prompt_lint.py` 审会得到 **29/29 INVALID（100% 假阳性）**：`NO_REF_LABEL`(29/29，因写 `{{ref N}}`)、`DURATION_UNSTATED`(29/29，因 duration 在节点参数里)、`TL_OVERLAP`(42 处，把「发声时间窗 X–Y秒」当成动作分段)、`SPATIAL_UNANCHORED`(27/29)。反过来用 `toonflow_sixkey_lint.py` 审英文 ComfyUI 提示词也不适用——按上表选对应脚本。
+
+## 〇.5、做短剧 / 漫剧时：先审剧本留存，再写提示词（防「格式全对但没人看」）
+
+如果用户在做短剧/漫剧分镜，或者反馈「开场配角说话」「一张空纸占 6 秒」「主角很久不开口」「台词半截」「剧情跳戏」「全固定镜头死板」「站位变来变去」，**不要一上来就改提示词格式**：
+
+1. **第一步：审剧本/分镜网感**（参考 `references/hongguo-opening-and-script-doctor.md`）：
+   - 红果官方黄金开场：核心「**节奏不在展开，而在爆破**」「**台词像子弹而非棉花**」；黄金开场五要素（主角立刻在场、身份/处境一句话说清、性格反差立人设、核心卖点露信号、当下危机钩子）。
+   - 跑审核脚本（支持分镜 beats JSON、六键提示词 JSON、纯剧本文本 `.txt/.md`）：
+     ```bash
+     python scripts/script_hook_doctor.py ep01.json --protagonist 主角名 --payoff-keywords 剑落,护短,反转 --json-out report.json
+     python scripts/script_hook_doctor.py --selftest
+     ```
+   - 硬指标红线：第一句人声尽量主角先说；主角首次发声 ≤3s（>15s 判 FAIL）；禁止非特写开场 5–6s 无口播道具空镜；前 30s 主角人声占比建议 ≥50%；非必要禁空镜 0 动作（1s 左右特写除外）；本集承诺的核心爽点在本集内先兑现，断集再留具体新危机尾钩。
+   - 提示词语速受 H3 原生 TTS 约束：红果成片快常靠后期倍速，H3 不能照搬塞字。动嘴台词按 **4.7–5.5 字/秒（上限 5.6）**、OS 按 **5.0–5.6 字/秒** 配发声时间窗，靠「减字、减空镜、OS 提前 ≤0.5s 开念、连珠炮吐槽交代现状、主角松弛玩世不恭姿态反差」提节奏，不靠硬切半截句凑字。
+2. **第二步：把分镜/六键提示词写入画布或交付前**，再跑对应提示词校验器（ToonFlow 用 `toonflow_sixkey_lint.py`，ComfyUI 用 `h3_prompt_lint.py`）。
+3. **解决四大画面顽疾的具体写法**（站位漂移、A 没说完 B 走远、剧情断片「我去接新人→半夜抄作业」、全 Static Shot 死板）：见 `references/toonflow-sixkey-guide.md` 第五节（场景空间锚点表+机位扇区锁+地标参照；非说话人发声窗内原地微动作锁+大位移动作排到台词说完后；上镜落幅=下镜起幅+道具状态台账+因果桥砍废戏；一镜一主运镜+景别交替+肢体几何动作与物理反馈）。参考图用法上：**优先提示词+首帧/尾帧锁空间，人物参考锁脸服化，简单交互单独提示词锁，白模只在复杂调度或反复抽卡失败时兜底**。
+
+---
 
 ## 何时用
 
@@ -189,17 +216,23 @@ python scripts/regress.py --save       # 确认无误后存新基线
 ## 文件
 
 ```
-SKILL.md                          本文件
+SKILL.md                                     本文件
 references/
-  writer-system.md                提示词规范（含 lint 规则映射）
-  writer-system.orig.md           原始版本（未整理，供对照）
-  iteration-protocol.md           受控迭代协议
+  writer-system.md                           提示词规范（含 lint 规则映射，默认 ComfyUI 英文模式）
+  writer-system.orig.md                      原始版本（未整理，供对照）
+  iteration-protocol.md                      受控迭代协议
+  cadence-spec.md / tts-performance.md       时长节奏与 TTS 表演规范
+  hongguo-opening-and-script-doctor.md       红果黄金开场 + 漫剧留存 + 剧本医生规则融合手册（新增）
+  toonflow-sixkey-guide.md                   ToonFlow 中文六键模板 + 画布 MCP 实操 + 四大画面痛点解法（新增）
 scripts/
-  h3_prompt_lint.py               校验器，40 条规则，exit 0/1/2
-  regress.py                      回归测试与基线管理
-cases/{valid,warn,invalid}/       判定语料，每个样例带 .meta（当前 16 条）
-baseline.json                     当前基线快照
-.backup/                          迭代前的规则备份
+  h3_prompt_lint.py                          校验器（默认 ComfyUI 帧网格模式），exit 0/1/2
+  toonflow_sixkey_lint.py                    ToonFlow 中文六键专用审核器（批量+音色跨段一致性，自带自检）（新增）
+  script_hook_doctor.py                      剧本/分镜留存钩子 + 剧本医生证据卡审核器（自带自检）（新增）
+  audit_consistency.py                       英文模式三项一致性辅助检查
+  regress.py                                 回归测试与基线管理（已修复 Windows 路径斜杠兼容）
+cases/{valid,warn,invalid}/                  判定语料，每个样例带 .meta（16 条原基线）
+baseline.json                                当前基线快照
+.backup/                                     迭代前的规则备份
 ```
 
 ## 与 Drama Skills 配合

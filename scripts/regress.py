@@ -64,7 +64,7 @@ def collect() -> list[dict]:
             items.append(
                 {
                     "file": txt,
-                    "rel": str(txt.relative_to(ROOT)),
+                    "rel": txt.relative_to(ROOT).as_posix(),
                     "expect": verdict,
                     "frames": meta.get("frames", "243"),
                     "note": meta.get("note", ""),

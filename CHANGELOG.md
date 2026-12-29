@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## v1.1.0 · 2026-12-29 · ToonFlow 中文六键审核 + 剧本黄金开场/留存前置审核
+
+**类型**：E2 假阳性（不同生产模式参数体系冲突）+ E3 可量化漏检 + 跨平台基础设施修复
+
+**证据**：
+1. **E2（29/29 假阳性）**：同一项目 29 条经人工复核认可并搭建到 ToonFlow 画布的合规中文六键提示词，用默认 `h3_prompt_lint.py --frames 192` 审核结果为 **29/29 INVALID**。误报分布：`NO_REF_LABEL`(29/29，提示词写 `{{ref N}}` 由 ToonFlow 自动转译)、`DURATION_UNSTATED`(29/29，ToonFlow 时长由节点整数秒参数控制)、`TL_OVERLAP`(42 处，把「发声时间窗 X–Y秒」识别成动作分段)、`TL_OVERFLOW`(14 处)、`SPATIAL_UNANCHORED`(27/29)。人工复核确认这批样本符合 ToonFlow 生产契约。
+2. **E3（同组旧版 58 条问题提示词漏检）**：这批旧提示词存在 **17 处 `<d>` 以逗号/冒号/破折号结尾的半截台词**（30% 漏检严重级），默认脚本虽有 `D_TERMINATOR`，但对本模式因参考槽规则等混杂报错；同时 128 处 `retention_analysis` 大段照抄服化、47 段缺发声时间窗、36 段缺固定音色锚点、10 段全 Static Shot 完全无提示。
+3. **E1（剧本留存漏检）**：上述旧版分镜首段为 6s 无口播道具空镜、第一句人声为配角（6.8s）、主角 22.8s 才开口且第一句为半截台词、无人声总长 71s（17%）、连续 27s 无人声、核心卖点爽点未在本段配置内兑现，观众前 3 秒即流失。
+4. **Windows 跨平台漂移**：在 Windows 下运行 `regress.py --diff` 报 16 条全部「移除+新增」，因 `baseline.json` 用 `/` 而 Windows `str(relative_to)` 生成 `\`。
+
+**出片后果**：ToonFlow 用户要么被主 linter 误报逼着删掉 `{{ref N}}` 和发声时间窗（破坏画布接线与语速控制），要么干脆不用 linter，导致 17/58 半截台词与服化重复照抄直接进生产；剧本留存问题不前置拦截则出现「格式全对但前 3 秒划走」。
+
+**改动**（遵守协议：不改默认 `h3_prompt_lint.py` 的既有规则与判定档位，新增独立脚本避免交叉污染）：
+1. 新增 `scripts/toonflow_sixkey_lint.py`：面向 ToonFlow 中文六键与整数秒 duration 的专用审核器。覆盖六键顺序与 `non_diegetic_music`、`[reference generation]` 标签、`<d>` 配对与完整句终止标点（`D_HALF_SENTENCE`）、OS `off-screen` 锁嘴唇（`OS_MOUTH_NOT_LOCKED`）、`{{ref N}}`/`<Picture N>` 编号连续与槽位范围及 Subject 声明/绑定一致性、发声时间窗语速（默认上限 5.6 字/秒，`--max-cps` 可调）、跨段基础音色一致性（`VOICE_TONE_DRIFT`，非具身公文传音不绑 `(S1)` 豁免）、服化重复描述检测（`WARDROBE_ANCHOR_VERBOSE` / `WARDROBE_REPEAT_IN_BODY`，状态变化豁免）、散文精准负面指令（不误伤「总不能」「指不准」）、非特写静止 0 动作红线（`DEAD_AIR_STATIC_SHOT`）。支持单文件、目录、JSON 批量与 `--selftest`（内置 17 条正反样例）。
+2. 新增 `scripts/script_hook_doctor.py`：写提示词前的剧本/分镜留存审核器（支持 beats JSON、六键提示词 JSON、纯剧本文本）。机检首句归属与首句秒数、主角首次发声秒数（>3s WARN、>15s ERROR）、开场无口播道具空镜、前 30s 主角人声占比、长无人声段与连续无人声区段（含高能特效爽点大镜豁免）、5–10s 整数时长档位、核心爽点关键词首次兑现时间占比、集尾具体钩子词；并按剧本医生方法论输出「开篇 5 任务原文证据卡（作者自评不算证据）」「节奏四大问题预筛」「台词五类问题确定性定位明细与角色口吻样本卡」。自带 `--selftest`。
+3. 新增 `references/hongguo-opening-and-script-doctor.md`、`references/toonflow-sixkey-guide.md`：沉淀红果黄金开场「节奏不在展开而在爆破」「台词像子弹而非棉花」、漫剧爆款留存（第一集定生死、连压必放、先兑现爽点再留强尾钩）、H3 语速物理约束（红果后期倍速不可照搬，动嘴 4.7–5.5 / OS 5.0–5.6 字/秒）、开场松弛吐槽连珠炮公式与原台词取舍原则，以及站位一致性、防非说话人抢戏离场、剧情因果与道具动线衔接、运镜去死板四大顽疾的系统解法与画布 MCP 实操防坑。
+4. `scripts/regress.py` 样例相对路径改用 `.as_posix()` 输出，消除 Windows `\` 与 `baseline.json` 中 `/` 的假漂移（对判定结果与退出码零影响）。
+5. `SKILL.md` 与 `README.md` 增加双路线选择表与前置剧本审核流程说明。
+
+**影响面**：原 `h3_prompt_lint.py` **零代码改动**；`baseline.json` 无需变更；原 16 条语料退出码零变化。
+
+**回归**：
+- 原 `regress.py`：**16/16 全绿**，`regress.py --diff`：**与基线完全一致，无行为漂移**（Windows 平台实测）。
+- `toonflow_sixkey_lint.py --selftest`：**17/17 通过**；实测本轮 29 条合规样本 **29/29 VALID（0 WARN）**；旧 58 条问题样本 **17 条 INVALID（17 处半截句 100% 命中）**。
+- `script_hook_doctor.py --selftest`：坏剧本稳定 FAIL，好剧本稳定 PASS/WARN（无 ERROR）。
+
+---
+
 ## v1.0.1 · 2026-11-16 · 语言策略
 
 **类型**：E3 可优化空间 + E2 假阳性

@@ -1,8 +1,27 @@
 # minimax-h3-prompt-skill
 
-适用于 MiniMax H3 本地 ComfyUI 的提示词工程 skill：把「这一镜要拍什么」翻译成 **H3 能按时间轴精确执行**的文本，并用校验器拦下结构性错误。
+适用于 MiniMax H3 的提示词工程 skill：把「这一镜要拍什么」翻译成 **H3 能按时间轴精确执行**的文本，并用校验器拦下结构性错误。v1.1.0 起同时支持 **本地 ComfyUI 帧网格模式** 与 **ToonFlow 中文六键模式**，并新增 **写提示词前的剧本黄金开场/留存审核工具**。
 
-只负责提示词层：**不写剧本、不做分镜、不调用生成**。
+不调用媒体生成、不直接改画布文件。
+
+---
+
+## v1.1.0 新增：ToonFlow 中文六键 + 短剧留存前置审核
+
+| 场景 | 工具与文档 |
+|---|---|
+| ToonFlow 本地画布中文六键（`{{ref N}}`、整数秒 duration 5–10s、`<d>[Chinese]` + `(S1)`） | 规范：`references/toonflow-sixkey-guide.md`；审核：`python scripts/toonflow_sixkey_lint.py batch.json --batch`（自检加 `--selftest`） |
+| 剧本/分镜还没写成提示词，先查「黄金开场留不住人、配角抢第一句、主角晚开口、空镜 0 动作、爽点跨集、断集没尾钩、半截台词」 | 方法论：`references/hongguo-opening-and-script-doctor.md`；审核：`python scripts/script_hook_doctor.py ep01.json --protagonist 主角名 --payoff-keywords 剑落,护短`（支持 beats JSON / 提示词 JSON / 剧本文本，自检加 `--selftest`） |
+
+**注意**：不要用默认 `h3_prompt_lint.py` 直接审 ToonFlow 中文六键——它默认 `17k+5` 帧网格、`<Picture N>` 和英文表演标签，实测对 29 条合规 ToonFlow 提示词会产生 100% 假阳性。两者并行独立、互不改动。
+
+ToonFlow 六键审核器重点拦：
+- `<d>` 未以 `。/？/！` 收尾的半截台词；OS 未写 `off-screen` 或漏锁「双唇紧闭」导致旁白张嘴念；
+- `{{ref N}}` 跳号/越界、`<Subject N>` 未定义或与 ref 绑定不一致；
+- 发声时间窗语速超上限（默认 5.6 字/秒，可调）与同一角色基础音色跨段漂移；
+- `retention_analysis` / 正文照抄大段服化（参考图已锁服化，只留锚点）；散文负面指令；非特写静止 0 动作空镜。
+
+---
 
 ---
 
