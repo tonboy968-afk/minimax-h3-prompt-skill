@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v1.1.1 · 2026-12-31 · H3 音频语言检查
+
+**证据**：《师姐别护了》ToonFlow 本地 `tela-minimax-h3-v3-10eros-r2v` 出片时，S01 中 `<d>` 外的中文配音引导（“赵凌霄的声音从右后竹篱门外传来……沈闲全程双唇闭合……”）被模型当成旁白整段念出。MiniMax/ComfyUI 官方提示词指南建议正文使用英文，台词原文放在 `<d>` 内；画外音使用 `says in an off-screen voiceover`，并在台词后说明画内角色双唇闭合。
+
+**改动**：
+1. 新增 `scripts/h3_audio_language_check.py`：支持 txt/md/json/目录，抽取 H3 代码块或 JSON 字符串，检查 `<d>` 外残留中文字符、空/未终止台词、台词附近说话人 ID、画外音官方句式与锁唇说明；支持 `--json-out` 与 `--selftest`。
+2. `references/toonflow-sixkey-guide.md` 与 `SKILL.md` 增加 v1.1.1 音频红线：新六键正文优先英文，中文只保留在 `[Chinese]` 与 `<d>` 台词内；每个独立视频按本条发声顺序重排 `(Sx)`。
+
+**回归**：`h3_audio_language_check.py --selftest` 通过；《师姐别护了》V2 的 C01/S01–S04 共 5 段英文正文提示词检查为 0 error / 0 warning。
+
+---
+
 ## v1.1.0 · 2026-12-29 · ToonFlow 中文六键审核 + 剧本黄金开场/留存前置审核
 
 **类型**：E2 假阳性（不同生产模式参数体系冲突）+ E3 可量化漏检 + 跨平台基础设施修复

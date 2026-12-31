@@ -14,7 +14,7 @@ license: MIT
 | 你的生产环境 | 写作规范参考 | 提示词校验脚本 | 时长单位与引用符号 |
 |---|---|---|---|
 | **本地 ComfyUI 直接提交帧数**（英文正文/英文模板为主） | `references/writer-system.md` + `cadence-spec.md` + `tts-performance.md` | `scripts/h3_prompt_lint.py` | `17k+5` 帧数网格；`<Picture N>`；英文四维表演标签 |
-| **ToonFlow 本地画布中文六键**（`tela-minimax-h3` R2V，中文叙述六键） | `references/toonflow-sixkey-guide.md` | `scripts/toonflow_sixkey_lint.py` | 节点整数秒 `duration` 5–10s；`{{ref N}}`（或 `<Picture N>`）；`(S1)` + `<d>[Chinese]` + 中文固定音色句 |
+| **ToonFlow 本地画布六键**（`tela-minimax-h3` R2V；结构为六键，音频正文优先英文） | `references/toonflow-sixkey-guide.md` | `scripts/toonflow_sixkey_lint.py` + `scripts/h3_audio_language_check.py` | 节点整数秒 `duration` 5–10s；`{{ref N}}`（或 `<Picture N>`）；`(S1)` + `<d>[Chinese]`；`<d>` 外不写中文导演说明 |
 
 > **为什么不能混跑**：实测 29 条经人工验收合规的 ToonFlow 中文六键提示词，拿默认 `h3_prompt_lint.py` 审会得到 **29/29 INVALID（100% 假阳性）**：`NO_REF_LABEL`(29/29，因写 `{{ref N}}`)、`DURATION_UNSTATED`(29/29，因 duration 在节点参数里)、`TL_OVERLAP`(42 处，把「发声时间窗 X–Y秒」当成动作分段)、`SPATIAL_UNANCHORED`(27/29)。反过来用 `toonflow_sixkey_lint.py` 审英文 ComfyUI 提示词也不适用——按上表选对应脚本。
 
@@ -31,7 +31,7 @@ license: MIT
      ```
    - 硬指标红线：第一句人声尽量主角先说；主角首次发声 ≤3s（>15s 判 FAIL）；禁止非特写开场 5–6s 无口播道具空镜；前 30s 主角人声占比建议 ≥50%；非必要禁空镜 0 动作（1s 左右特写除外）；本集承诺的核心爽点在本集内先兑现，断集再留具体新危机尾钩。
    - 提示词语速受 H3 原生 TTS 约束：红果成片快常靠后期倍速，H3 不能照搬塞字。动嘴台词按 **4.7–5.5 字/秒（上限 5.6）**、OS 按 **5.0–5.6 字/秒** 配发声时间窗，靠「减字、减空镜、OS 提前 ≤0.5s 开念、连珠炮吐槽交代现状、主角松弛玩世不恭姿态反差」提节奏，不靠硬切半截句凑字。
-2. **第二步：把分镜/六键提示词写入画布或交付前**，再跑对应提示词校验器（ToonFlow 用 `toonflow_sixkey_lint.py`，ComfyUI 用 `h3_prompt_lint.py`）。
+2. **第二步：把分镜/六键提示词写入画布或交付前**，再跑对应提示词校验器（ToonFlow 用 `toonflow_sixkey_lint.py`，ComfyUI 用 `h3_prompt_lint.py`）。ToonFlow/H3 出片前额外运行 `h3_audio_language_check.py`：`<d>` 外中文导演说明可能被整段朗读，中文只保留在台词标签内，画外音使用 `says in an off-screen voiceover` 并锁唇。
 3. **解决四大画面顽疾的具体写法**（站位漂移、A 没说完 B 走远、剧情断片「我去接新人→半夜抄作业」、全 Static Shot 死板）：见 `references/toonflow-sixkey-guide.md` 第五节（场景空间锚点表+机位扇区锁+地标参照；非说话人发声窗内原地微动作锁+大位移动作排到台词说完后；上镜落幅=下镜起幅+道具状态台账+因果桥砍废戏；一镜一主运镜+景别交替+肢体几何动作与物理反馈）。参考图用法上：**优先提示词+首帧/尾帧锁空间，人物参考锁脸服化，简单交互单独提示词锁，白模只在复杂调度或反复抽卡失败时兜底**。
 
 ---
@@ -226,7 +226,8 @@ references/
   toonflow-sixkey-guide.md                   ToonFlow 中文六键模板 + 画布 MCP 实操 + 四大画面痛点解法（新增）
 scripts/
   h3_prompt_lint.py                          校验器（默认 ComfyUI 帧网格模式），exit 0/1/2
-  toonflow_sixkey_lint.py                    ToonFlow 中文六键专用审核器（批量+音色跨段一致性，自带自检）（新增）
+  toonflow_sixkey_lint.py                    ToonFlow 六键结构/引用/台词/语速审核器（批量+音色跨段一致性，自带自检）
+  h3_audio_language_check.py                 H3 音频语言检查：拦截 <d> 外中文导演说明、半截台词和不规范画外音（自带自检）
   script_hook_doctor.py                      剧本/分镜留存钩子 + 剧本医生证据卡审核器（自带自检）（新增）
   audit_consistency.py                       英文模式三项一致性辅助检查
   regress.py                                 回归测试与基线管理（已修复 Windows 路径斜杠兼容）

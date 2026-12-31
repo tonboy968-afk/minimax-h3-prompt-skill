@@ -56,12 +56,14 @@ N/A
 
 ## 三、H3 台词、口型与音色实战规则
 
+> **2026-12-31 本地 tela H3 R2V 出片修正（优先级高于下文旧中文例句）**：`<d>` 外的中文动作、音色或配音引导可能被 H3 当成旁白整段念出。新提交的六键提示词中，除 `[Chinese]` 语言标签和 `<d>[Chinese] ……。</d>` 内的台词原文外，`subject_definitions`、`summary`、`retention_analysis`、`detailed_description`、`overall_soundscape` 等正文统一写英文。画外音/OS 使用官方句式 `(Sx) ... says in an off-screen voiceover: <d>...</d> while ... lips remain completely closed.`；每个独立生成视频按本条首次发声重新编 `(S1)/(S2)`，不发声角色不占号。提交前运行 `python scripts/h3_audio_language_check.py <提示词.md|txt|json>`。
+
 1. **台词容器只用 `<d>[Chinese] …</d>`**，不要用中文引号包台词（H3 实测会把中文引号台词烧进画面当字幕）。
 2. **每个 `<d>` 必须是完整句**：以 `。` `？` `！` 结尾，严禁以 `，` `：` `——` `…` 结尾（审核器 `D_HALF_SENTENCE` 判 ERROR）。台词被切断时 TTS 和口型都会停在一个尴尬的半音上。
 3. **OS（内心独白）必须三件套**：
-   - 引导语写明 `内心独白以画外音呈现（off-screen）`
-   - `(S1)` 前明确写 `画面内所有人物双唇紧闭、唇线全程闭合不动`（审核器 `OS_MOUTH_NOT_LOCKED` 判 ERROR；不写这句 H3 经常让角色张嘴念旁白，严肃旁白瞬间变滑稽）
-   - 音色后带情绪语速描述 + `发声时间窗 X–Y秒`
+   - 英文引导语使用官方 `says in an off-screen voiceover`，并在 `<d>` 前写清角色、性别、音色和内心语气质感。
+   - `</d>` 后立即写 `while <Subject N>'s lips remain completely closed`；不要只在远处写一句中文“全程闭嘴”，既可能被朗读，也可能离台词太远导致锁嘴失败。
+   - 按可见动作绑定台词节奏（如眨眼、捏纸、视线移动），避免依赖 `0–6.7s` 动作区间；时长仍由 ToonFlow 节点 duration 控制。
 4. **非具身播报（公文传音/系统音/天道音）**：写 `off-screen`、画面内角色双唇紧闭，**可以不挂 `(S1)`**（避免把画外播音绑到具身角色嘴里），并在 `subject_definitions` 无需给它建 Subject，或者声音固定串跨集一致（如「冰冷威严的中年内门男声，带金属传讯嗡鸣质感」）。
 5. **动嘴戏口型衔接**：
    - 单句：`<d>…</d>` 后写 `，说完后双唇自然闭合`。
