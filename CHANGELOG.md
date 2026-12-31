@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v1.1.3 · 2026-12-31 · 成片台词密度复盘与剪辑时长反推
+
+**类型**：E3 可量化漏检 + 生产经验固化
+
+**证据**：《师姐别护了》S14–S21 共 8 条、56 秒 H3 节点出片后，用户反馈“台词太少、说话慢吞吞，剪辑完做不成一集”，只能并入第一集。复盘显示单镜多为 12–22 个汉字的一句短台词，且提示词保留句后反应、呼吸和等待；H3 原生语速不能通过红果后期倍速弥补，导致原始素材有效信息密度偏低。
+
+**改动**：
+1. `references/toonflow-sixkey-guide.md` 新增「痛点 6：单镜台词太少、句后长停顿，剪完撑不起一集」，给出 5–10s 节点的起步台词容量、0.5s 内开口、删除句后长等待、J-cut 与短反应镜规则。
+2. `scripts/script_hook_doctor.py` 新增整段密度指标 `voice_chars_per_minute` 与 `EPISODE_DIALOGUE_DENSITY_LOW`：总时长 ≥45s、人声低于 160 字/分钟且非高能动作大镜占比较高时告警。
+3. `scripts/toonflow_sixkey_lint.py` 新增 `DIALOGUE_DENSITY_LOW`：6s 以上节点按可发声时长估算低于 2.5 字/秒时给 WARN；明确动作爆点或关键情绪停顿可在 summary 标注 `density-exempt`。
+4. `SKILL.md` 与本地短剧经验同步该口径：不照搬红果倍速，但也不能用短句+长反应填充 H3 整数秒。
+
+**回归**：`toonflow_sixkey_lint.py --selftest` 18/18 通过；`script_hook_doctor.py --selftest` 通过，好样例保持 PASS（仅保留高能动作镜 INFO），坏样例稳定命中低密度告警。
+
+---
+
 ## v1.1.2 · 2026-12-31 · 英文六键误报修正与导演镜头分配规则
 
 **类型**：E2 假阳性 + 生产经验固化

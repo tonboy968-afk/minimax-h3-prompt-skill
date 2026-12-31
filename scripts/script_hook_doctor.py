@@ -408,6 +408,20 @@ def audit(beats: list[dict], full_text: str, protagonist: str | None = None,
     if spectacle_silent:
         rep.add("INFO", "SPECTACLE_NO_VOICE_OK", f"{len(spectacle_silent)} 段长无人声段属于高能特效/爽点大场面动作镜（{'、'.join(b['label'] for b in spectacle_silent[:4])}），不按空镜扣罚")
 
+    total_voice_chars = sum(who_chars.values())
+    voice_cpm = total_voice_chars / total_dur * 60 if total_dur else 0
+    spectacle_secs = sum(b["dur"] for b in spectacle_silent)
+    rep.stats["total_voice_chars"] = total_voice_chars
+    rep.stats["voice_chars_per_minute"] = round(voice_cpm, 1)
+    if total_dur >= 45 and voice_cpm < 160 and spectacle_secs / total_dur < 0.25:
+        rep.add(
+            "WARN",
+            "EPISODE_DIALOGUE_DENSITY_LOW",
+            f"整段约 {total_dur:.0f}s 只有 {total_voice_chars} 字人声（{voice_cpm:.0f} 字/分钟），剪辑后可能撑不满一集",
+            evidence="S14–S21 实测教训：6–8s 单镜仅 12–22 字、句后留反应/呼吸，H3 原速偏慢且气口长，成片有效时长会进一步缩短。",
+            suggestion="除明确动作爆点/关键特写外，把每镜补到约 22–38 字（按 5–8s 递增），用主句+补刀/反转/短接话提高信息密度；台词 0.5s 内进入，删掉句后长等待，反应镜压到 1–1.5s 并带器物或动作反馈。",
+        )
+
     # 连续无台词段 ≥2（20s 以上连续没人声算留存洼地，纯动作连贯打斗另算但 WARN 提醒）
     run = []
     runs_bad = []
@@ -736,14 +750,14 @@ def run_selftest() -> int:
     good = [
         {"no": 1, "kind": "say", "who": "阿闲・内心 OS", "dur": 8, "text": "我叫阿闲，穿越修仙界苟了八年炼气三层。今天灵田被人堵门，真是躺平都能中枪。"},
         {"no": 2, "kind": "say", "who": "反派・台词", "dur": 7, "text": "沈闲，给你脸不要脸。一个炼气三层也配占灵眼？"},
-        {"no": 3, "kind": "say", "who": "阿闲・内心 OS", "dur": 8, "text": "修炼是不可能修炼的，苟命条例第七条，能拖就拖。"},
+        {"no": 3, "kind": "say", "who": "阿闲・内心 OS", "dur": 8, "text": "修炼是不可能修炼的，苟命条例第七条，能拖就拖，出头的事让师姐先上。"},
         {"no": 4, "kind": "say", "who": "阿闲・台词", "dur": 7, "text": "师兄且慢，按门规这契约得验印才生效。"},
-        {"no": 5, "kind": "say", "who": "反派・台词", "dur": 6, "text": "废什么话，我替你按手印！"},
+        {"no": 5, "kind": "say", "who": "反派・台词", "dur": 6, "text": "废什么话，给我按住，今天这手印他不按也得按！"},
         {"no": 6, "kind": "say", "who": "阿闲・内心 OS", "dur": 8, "text": "完了完了，要真按下去我这灵田就没了，今天非丢命不可。"},
         {"no": 7, "kind": "act", "who": "冰蓝剑落", "dur": 9, "text": "", "action": "冰蓝剑光撕裂天空，一剑钉在两人中间，护短剑落震飞反派，契约被剑气劈碎作废"},
         {"no": 8, "kind": "say", "who": "大师姐・台词", "dur": 8, "text": "我的人，你也敢动？灵田归扶光峰，滚回去告诉赤阳。"},
         {"no": 9, "kind": "say", "who": "阿闲・内心 OS", "dur": 8, "text": "爽是爽，可公文刚到了：三日后执法堂复核修为，不到炼气五层就发配矿场！"},
-        {"no": 10, "kind": "say", "who": "阿闲・台词", "dur": 6, "text": "三天跳两层？行，今晚我就卷死他们！"},
+        {"no": 10, "kind": "say", "who": "阿闲・台词", "dur": 6, "text": "三天跳两层？行，今晚就卷，卷不死就往死里卷！"},
     ]
     # 把 good 第 7 段无台词 act 但动作丰富，duration 合规
     r_bad = audit(parse_beats_json(bad), "\n".join(x["text"] for x in bad), protagonist="阿闲", payoff_keywords=["剑落", "护短"])

@@ -510,6 +510,26 @@ def check_one(
         else:
             r.add("WARN", "SPEECH_WINDOW_MISSING", "未检测到发声时间窗，且未传 --duration 无法估算语速容量")
 
+    if duration and d_matches:
+        density_chars = sum(zh_char_count(clean_d_body(dm.group(1))) for dm in d_matches)
+        density_load = density_chars / max(duration - 0.6, 1.0)
+        slow_exempt = bool(re.search(
+            r"density[-_ ]exempt|intentional slow|deliberate (?:slow|pause)|necessary slow beat|"
+            r"必要慢镜|刻意停顿|情绪停顿|动作爆点|高能特效",
+            det_text + "\n" + secs.get("summary", ""),
+            re.I,
+        ))
+        r.stats["dialogue_chars"] = density_chars
+        r.stats["dialogue_load_cps"] = round(density_load, 2)
+        if duration >= 6 and density_load < 2.5 and not slow_exempt:
+            r.add(
+                "WARN",
+                "DIALOGUE_DENSITY_LOW",
+                f"按 {duration:.0f}s 估算仅 {density_chars} 字人声（约 {density_load:.2f} 字/秒），句后再留反应/停顿会偏拖",
+                "S14–S21 出片复盘：单句 12–22 字 + 长反应会导致剪辑后时长不足；红果后期倍速不能替代 H3 生成层的信息密度。",
+                fix="补成主句+补刀/反转/短接话，6s 约 22–28 字、7s 约 26–32 字、8s 约 30–38 字；台词 0.5s 内进入，删句后长等待。若本镜确为动作爆点/关键情绪停顿，在 summary 标注 density-exempt 并确保不连续出现。",
+            )
+
     r.stats["voice_timbres"] = voice_timbres
 
     # ---------- 6. 空镜 0 动作红线（非特写无台词纯静止段） ----------
@@ -628,6 +648,8 @@ def run_selftest() -> int:
     expect("ref_overflow", good, True, "REF_INDEX_OUT_OF_RANGE", ref_order=["a", "b"])
     expect("subj_undeclared", good.replace("<Subject 1>（阿闲）", "<Subject 9>（阿闲）"), True, "SUBJECT_UNDECLARED")
     expect("speech_too_fast", good.replace("发声时间窗 1.0–6.0秒", "发声时间窗 1.0–2.2秒"), True, "SPEECH_RATE_TOO_HIGH")
+    sparse_dialogue = re.sub(r"<d>.*?</d>", "<d>[Chinese] 快走。</d>", good, flags=re.S)
+    expect("dialogue_density_low", sparse_dialogue, False, "DIALOGUE_DENSITY_LOW")
     expect("section_missing", good.replace("non_diegetic_music:\nN/A", ""), True, "SECTION_MISSING")
     expect("section_order", good.replace("summary:\n[reference generation] The target video shows a man on a bench talking.\nretention_analysis:",
                                          "retention_analysis:\nsummary:\n[reference generation] The target video shows a man on a bench talking."), True, "SECTION_ORDER")
