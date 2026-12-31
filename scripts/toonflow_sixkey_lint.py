@@ -74,14 +74,16 @@ NON_NEG_WHITELIST_SUBSTR = [
 
 # 运镜英文受控词根（H3 官方词表核心 + 常用写法）
 CAMERA_EN_RE = re.compile(
-    r"\b(Push In|Pull Out|Zoom In|Zoom Out|Pan Left|Pan Right|Truck Left|Truck Right|"
-    r"Tilt Up|Tilt Down|Pedestal Up|Pedestal Down|Arc Shot|Tracking Shot|Static Shot|"
+    r"\b(Push(?:es|ed)? In|Pull(?:s|ed)? Out|Zoom(?:s|ed)? In|Zoom(?:s|ed)? Out|"
+    r"Pan(?:s|ned)? Left|Pan(?:s|ned)? Right|Truck(?:s|ed)? Left|Truck(?:s|ed)? Right|"
+    r"Tilt(?:s|ed)? Up|Tilt(?:s|ed)? Down|Pedestal(?:s|ed)? Up|Pedestal(?:s|ed)? Down|"
+    r"Arc Shot|Tracking Shot|Track(?:s|ed)? (?:Left|Right|Forward|Backward)|Static Shot|"
     r"Shake Slightly|Shake Strongly|Whip Pan|Crane Shot|Handheld|Fixed Camera)\b",
     re.I,
 )
 # 景别与机位词
-SHOT_SIZE_RE = re.compile(r"特写|大特写|近景|中近景|中景|中全景|全景|远景|半身|双人|微距|full shot|medium shot|close-up|wide shot", re.I)
-CAMERA_ANGLE_RE = re.compile(r"机位|俯拍|仰拍|微俯|微仰|平视|正面|侧面|侧向|过肩|越肩|前侧|左侧|右侧|POV|主观视角", re.I)
+SHOT_SIZE_RE = re.compile(r"特写|大特写|近景|中近景|中景|中全景|全景|远景|半身|双人|微距|full shot|medium shot|close-up|wide shot|medium-wide|medium close-up", re.I)
+CAMERA_ANGLE_RE = re.compile(r"机位|俯拍|仰拍|微俯|微仰|平视|正面|侧面|侧向|过肩|越肩|前侧|左侧|右侧|POV|主观视角|over[- ]the[- ]shoulder|low[- ]angle|high[- ]angle|side[- ]angle|front[- ]angle|front[- ]side|eye[- ]level|table height|behind [A-Z]|right foreground|left foreground|camera stays|camera starts", re.I)
 
 ACTION_WORDS = (
     "抬", "伸", "推", "拉", "拿", "抓", "握", "提", "按", "压", "拍", "敲", "戳", "弹",
@@ -414,7 +416,7 @@ def check_one(
 
     # OS 必须锁嘴唇 + 台词框标点白名单（; 分号拆句）
     is_os = bool(re.search(r"off-screen|内心独白|内心OS|内心吐槽|画外心声", det_text, re.I))
-    mouth_locked = bool(re.search(r"双唇紧闭|双唇闭合|唇线.*闭合|嘴唇紧闭|嘴部紧闭|双唇全程紧闭|唇线全程闭合", det_text))
+    mouth_locked = bool(re.search(r"双唇紧闭|双唇闭合|唇线.*闭合|嘴唇紧闭|嘴部紧闭|双唇全程紧闭|唇线全程闭合|lips remain completely closed|lips remain closed|lips stay closed|mouth remains closed", det_text, re.I))
     if is_os and not mouth_locked:
         r.add("ERROR", "OS_MOUTH_NOT_LOCKED", "提示词含内心独白 / off-screen，但未声明人物双唇紧闭",
               "不锁嘴部 H3 会把 OS 当口播驱动张嘴，甚至角色越说越激动对着镜头念旁白",
@@ -538,7 +540,7 @@ def check_one(
         r.add("INFO", "LONG_NO_VOICE_SEGMENT", f"整段 {duration}s 无 <d> 人声（动作{'丰富' if has_char_action else '偏少'}），人工确认节奏不拖")
 
     # 说话人音色描述缺失检查（有 <d> 但引导里既无「音色为」也无英文表演标签）
-    if d_matches and "音色为" not in det_text and not re.search(r"表演：|voice:|tone:", text):
+    if d_matches and "音色为" not in det_text and not re.search(r"表演：|voice:|tone:|\b(?:male|female)\s+(?:inner\s+)?voice\b", text, re.I):
         r.add("WARN", "VOICE_TONE_MISSING", "台词引导未写「音色为…」音色锚点（不同镜头 TTS 音色容易漂移）",
               fix="每个角色固定一句基础音色描述，例如：音色为清亮微懒的年轻男声，（逗号后接本段自由语气/语速）")
 

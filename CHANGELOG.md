@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## v1.1.2 · 2026-12-31 · 英文六键误报修正与导演镜头分配规则
+
+**类型**：E2 假阳性 + 生产经验固化
+
+**证据**：《师姐别护了》S14–S21 使用英文导演正文、中文 `<d>` 台词的 ToonFlow 六键提示词送审时，`toonflow_sixkey_lint.py` 对合规英文写法产生误报：`camera pushes in` 等屈折运镜未被 `Push In` 词根识别；`over-the-shoulder`、`eye-level`、`front-side`、`two-shot` 等英文机位/景别词未收录；`lips remain completely closed` 与 `young male inner voice` 未分别被锁唇和音色锚点规则识别。与此同时，用户两次校准镜头策略：台词镜要优先突出说话人、减少无关群像，但不能把所有镜头机械改成单人说话，需按剧情分配反应、关系、接触、道具和动作镜头。
+
+**改动**：
+1. `scripts/toonflow_sixkey_lint.py` 扩充英文运镜屈折形式、景别/机位词、英文锁唇句和英文音色描述识别；不改变中文提示词既有判定档位。
+2. `references/toonflow-sixkey-guide.md` 新增「痛点 5：台词镜要突出说话人，但不能机械地全部单人化」，固化说话人、听者反应、双人关系、局部接触/道具、动作/环境五类镜头的分配标准。
+3. `SKILL.md` 增加对应入口，后续短剧分镜/H3 提示词任务可直接复用。
+
+**回归**：`toonflow_sixkey_lint.py --selftest` 17/17 通过；`h3_audio_language_check.py --selftest` 通过；S14–S21 共 8 条提示词音频语言检查为 0 error / 0 warning，六键检查无 ERROR，仅剩未使用显式中文发声时间窗的 advisory WARN（当前 H3 正文采用自然时间线，时长由 ToonFlow 整数秒节点参数控制）。
+
+---
+
 ## v1.1.1 · 2026-12-31 · H3 音频语言检查
 
 **证据**：《师姐别护了》ToonFlow 本地 `tela-minimax-h3-v3-10eros-r2v` 出片时，S01 中 `<d>` 外的中文配音引导（“赵凌霄的声音从右后竹篱门外传来……沈闲全程双唇闭合……”）被模型当成旁白整段念出。MiniMax/ComfyUI 官方提示词指南建议正文使用英文，台词原文放在 `<d>` 内；画外音使用 `says in an off-screen voiceover`，并在台词后说明画内角色双唇闭合。
