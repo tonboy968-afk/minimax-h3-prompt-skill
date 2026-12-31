@@ -1,6 +1,6 @@
 # minimax-h3-prompt-skill
 
-适用于 MiniMax H3 的提示词工程 skill：把「这一镜要拍什么」翻译成 **H3 能按时间轴精确执行**的文本，并用校验器拦下结构性错误。v1.1.0 起同时支持 **本地 ComfyUI 帧网格模式** 与 **ToonFlow 中文六键模式**，并新增 **写提示词前的剧本黄金开场/留存审核工具**。
+适用于 MiniMax H3 的提示词工程 skill：把「这一镜要拍什么」翻译成 **H3 能按时间轴精确执行**的文本，并用校验器拦下结构性错误。v1.2.0 起新增 **导演级提示词模板库**（表情、动作、特效力量、多人交互、空间调度、运镜与动作密度）和动作密度启发式审核器；此前已支持 **本地 ComfyUI 帧网格模式**、**ToonFlow 中文六键模式** 与 **写提示词前的剧本黄金开场/留存审核工具**。
 
 不调用媒体生成、不直接改画布文件。
 
@@ -14,6 +14,35 @@
 | 剧本/分镜还没写成提示词，先查「黄金开场留不住人、配角抢第一句、主角晚开口、空镜 0 动作、爽点跨集、断集没尾钩、半截台词」 | 方法论：`references/hongguo-opening-and-script-doctor.md`；审核：`python scripts/script_hook_doctor.py ep01.json --protagonist 主角名 --payoff-keywords 剑落,护短`（支持 beats JSON / 提示词 JSON / 剧本文本，自检加 `--selftest`） |
 
 **注意**：不要用默认 `h3_prompt_lint.py` 直接审 ToonFlow 中文六键——它默认 `17k+5` 帧网格、`<Picture N>` 和英文表演标签，实测对 29 条合规 ToonFlow 提示词会产生 100% 假阳性。两者并行独立、互不改动。
+
+---
+
+## v1.2.0 新增：导演级 H3 模板库
+
+模板库位于 [`template-library/h3/`](template-library/h3/README.md)，按镜头问题而不是按“万能提示词”组织：
+
+| 模块 | 解决的问题 |
+|---|---|
+| 面部表情 | 抽象情绪外化、听者反应、OS/画外音锁唇。 |
+| 运动动作 | 起势—接触—材质反馈—余波，抓腕、飞行、手部细节。 |
+| 特效与力量 | 单一特效系统、命中反馈、强者收力、修为反噬、慢动作限制。 |
+| 多人交互 | 轴线、说话人/反应/道具镜分配、接触与道具交接、群演降权。 |
+| 空间控制 | 场景锚点、出入口、手位、道具台账、复用资产粒度。 |
+| 运镜与密度 | 官方运镜词表、切镜条件、动作拍预算、抽帧 QA。 |
+| 国风短剧配方 | 强者登场、随手散剑、规则反制、任务堂文戏、飞剑和旧伤反噬。 |
+| 来源索引 | 官方 GitHub/ComfyUI、HuggingFace、Civitai、掘金、ModelScope 与 License 边界。 |
+
+动作密度审核：
+
+```bash
+python scripts/h3_motion_density_lint.py prompt.txt --duration 8
+python scripts/h3_motion_density_lint.py prompt.md --json
+python scripts/h3_motion_density_lint.py --selftest
+```
+
+它只做文本侧预警（多运镜、动作链过载、特效堆叠、慢动作滥用、台词过密/过疏），不能替代出片后抽帧质检。
+
+---
 
 ToonFlow 六键审核器重点拦：
 - `<d>` 未以 `。/？/！` 收尾的半截台词；OS 未写 `off-screen` 或漏锁「双唇紧闭」导致旁白张嘴念；
@@ -182,8 +211,21 @@ references/
   cadence-spec.md           时长与节奏计算
   tts-performance.md        台词表演层：标点即指令、四维英文标签
   iteration-protocol.md     受控迭代协议（改规则前必读）
+  hongguo-opening-and-script-doctor.md
+                            红果黄金开场、漫剧留存与剧本医生规则
+  toonflow-sixkey-guide.md  ToonFlow/本地 H3 R2V 六键实战规范
+template-library/h3/
+  README.md                 模板库索引与组装顺序
+  sources.md                社区来源、模型平台与 License 边界
+  modules/                  表情、动作、特效、多人、空间、密度模块
+  recipes/                  国风短剧等组合配方
 scripts/
   h3_prompt_lint.py         校验器，40 条规则，exit 0/1/2
+  toonflow_sixkey_lint.py   ToonFlow 六键专用校验器
+  script_hook_doctor.py     开场留存、台词密度与 AI 腔前置审核
+  h3_audio_language_check.py
+                            <d> 外中文误朗读与画外音锁唇检查
+  h3_motion_density_lint.py 动作链/运镜/特效/慢动作密度 advisory
   audit_consistency.py      一致性审核（advisory，不参与判定）
   regress.py                回归测试与基线管理
 cases/                      判定语料，每个样例带 .meta（frames + 守住什么）

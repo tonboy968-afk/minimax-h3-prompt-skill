@@ -1,6 +1,6 @@
 ---
 name: h3-video-prompt
-description: 为 MiniMax H3 视频模型编写与校验可执行提示词，覆盖本地 ComfyUI 帧网格英文模式与 ToonFlow 中文六键（{{ref N}}、整数秒 duration）模式；另配「提示词前置」剧本黄金开场/留存钩子/台词审核工具（红果黄金开场方法论+漫剧爆款留存+剧本医生规则）。用户写 H3 提示词、检查提示词能否交付、排查「话说完了画面没停」「半截台词」「OS 张嘴念旁白」「参考槽错位/变脸/服饰写两遍」「站位不一致」「角色没说完话别人走远」「剧情没头没尾跳戏」「全固定镜头死板」「开场配角先说话/空镜拖沓留不住人」时使用。不直接调用生成。
+description: 为 MiniMax H3 视频模型编写与校验可执行提示词，覆盖本地 ComfyUI 帧网格英文模式与 ToonFlow 中文六键（{{ref N}}、整数秒 duration）模式；另配「提示词前置」剧本黄金开场/留存钩子/台词审核工具（红果黄金开场方法论+漫剧爆款留存+剧本医生规则），以及面部表情、运动动作、特效力量、多人交互、空间调度、运镜与动作帧密度模板库。用户写 H3 提示词、检查提示词能否交付、排查「话说完了画面没停」「半截台词」「OS 张嘴念旁白」「参考槽错位/变脸/服饰写两遍」「站位不一致」「角色没说完话别人走远」「剧情没头没尾跳戏」「全固定镜头死板」「一镜塞太多动作/慢动作/特效」「开场配角先说话/空镜拖沓留不住人」时使用。不直接调用生成。
 license: MIT
 ---
 
@@ -33,6 +33,29 @@ license: MIT
    - 提示词语速受 H3 原生 TTS 约束：红果成片快常靠后期倍速，H3 不能照搬塞字。动嘴台词按 **4.7–5.5 字/秒（上限 5.6）**、OS 按 **5.0–5.6 字/秒** 配发声时间窗，靠「减字、减空镜、OS 提前 ≤0.5s 开念、连珠炮吐槽交代现状、主角松弛玩世不恭姿态反差」提节奏，不靠硬切半截句凑字。但也不能走向另一极端：S14–S21 实测 6–8s 仅 12–22 字且句后长停顿，剪完撑不起一集；除动作爆点/关键情绪镜外，按 5s≈18–24、6s≈22–28、7s≈26–32、8s≈30–38 字配置，台词 0.5s 内进入并删掉句后长等待。
 2. **第二步：把分镜/六键提示词写入画布或交付前**，再跑对应提示词校验器（ToonFlow 用 `toonflow_sixkey_lint.py`，ComfyUI 用 `h3_prompt_lint.py`）。ToonFlow/H3 出片前额外运行 `h3_audio_language_check.py`：`<d>` 外中文导演说明可能被整段朗读，中文只保留在台词标签内，画外音使用 `says in an off-screen voiceover` 并锁唇。
 3. **解决四大画面顽疾的具体写法**（站位漂移、A 没说完 B 走远、剧情断片「我去接新人→半夜抄作业」、全 Static Shot 死板）：见 `references/toonflow-sixkey-guide.md` 第五节（场景空间锚点表+机位扇区锁+地标参照；非说话人发声窗内原地微动作锁+大位移动作排到台词说完后；上镜落幅=下镜起幅+道具状态台账+因果桥砍废戏；一镜一主运镜+景别交替+肢体几何动作与物理反馈）。台词镜优先突出说话人，但不能机械全单人：按剧情轮换说话人、听者反应、双人关系、局部接触/道具、动作/环境五类镜头；详见同节「痛点 5」。台词密度按剪辑成片反推，避免单句短、气口长、连续慢反应，详见同节「痛点 6」；`script_hook_doctor.py` 会对整段低于 160 字/分钟且非动作大镜密集的段落报 `EPISODE_DIALOGUE_DENSITY_LOW`，`toonflow_sixkey_lint.py` 会对 6s 以上且估算低于 2.5 字/秒的单镜报 `DIALOGUE_DENSITY_LOW`。参考图用法上：**优先提示词+首帧/尾帧锁空间，人物参考锁脸服化，简单交互单独提示词锁，白模只在复杂调度或反复抽卡失败时兜底**。
+
+## 〇.6、导演级模板库：按镜头问题取模块，不要收藏万能长提示词
+
+当用户要求强化表情、动作、特效、力量感、多人调度、空间控制或动作密度时，读取 `template-library/h3/`：
+
+- `modules/01-facial-expression.md`：情绪外化、听者反应、画外音锁唇。
+- `modules/02-motion-action.md`：起势—接触—材质反馈—余波、飞行/抓腕/手部操作。
+- `modules/03-vfx-power.md`：单一特效系统、力量层级、慢动作限制、修为反噬。
+- `modules/04-multi-person-interaction.md`：轴线、说话人/反应/道具插入镜、接触与道具交接、群演降权。
+- `modules/05-spatial-blocking.md`：场景锚点、出入口、手位、道具台账、复用资产粒度。
+- `modules/06-camera-action-density.md`：官方运镜词表、切镜条件、动作拍预算、抽帧 QA。
+- `recipes/xianxia-short-drama.md`：国风修仙短剧登场、散剑、规则反制、对话戏、飞剑和反噬配方。
+- `sources.md`：官方文档、GitHub、HuggingFace、Civitai、掘金、ModelScope 来源与 License 边界。
+
+提交生成前可额外跑启发式动作密度审核：
+
+```bash
+python scripts/h3_motion_density_lint.py prompt.txt --duration 8
+python scripts/h3_motion_density_lint.py prompt.md --json
+python scripts/h3_motion_density_lint.py --selftest
+```
+
+该脚本只预警 `MULTIPLE_CAMERA_MOVES`、`ACTION_CHAIN_OVERLOAD`、`VFX_SYSTEM_STACK`、`SLOW_MOTION_OVERUSE`、台词过密/过疏等文本风险，不能替代抽帧看片；与 ToonFlow 六键专用 linter 并行使用。
 
 ---
 
